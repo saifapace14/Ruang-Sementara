@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Sementara</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="clouds-container">
+  <div class="cloud cloud-1"></div><div class="cloud cloud-2"></div><div class="cloud cloud-3"></div>
+  <div class="cloud cloud-4"></div><div class="cloud cloud-5"></div><div class="cloud cloud-6"></div>
+</div>
+<div class="rain-container" id="rainContainer"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- LANDING PAGE -->
+<section id="landing" class="page active">
+  <i class="fa-solid fa-cloud logo-icon"></i>
+  <h1>Ruang Sementara</h1>
+  <p class="tagline">Tempat singgah sementara untuk menenangkan pikiran.</p>
+  <div class="poem-card">
+    <p>"Kadang, langit tak selalu cerah.<br>Tapi di balik awan, selalu ada ruang<br>untuk sekadar bernapas."</p>
+    <div class="attribution">— Dari Aksa yang sedang merenung, Mbun Sekar Saifa Adiliya</div>
+  </div>
+  <button class="btn-start" id="btnStart">Ayo mulai! <i class="fa-solid fa-arrow-right"></i></button>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="page">
+  <div class="auth-card">
+    <h2>Ruang Sementara</h2>
+    <p class="auth-tagline">Tempat singgah sementara untuk menenangkan pikiran.</p>
+    <div class="auth-error" id="loginError"><i class="fa-solid fa-circle-exclamation"></i><span id="loginErrorText"></span></div>
+    <div class="auth-loading" id="loginLoading"><i class="fa-solid fa-spinner"></i> Memproses...</div>
+    <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="nama@email.com"></div>
+    
+    <!-- TAMBAHAN: Toggle Password -->
+    <div class="form-group">
+      <label>Kata Sandi</label>
+      <div class="password-wrap">
+        <input type="password" id="loginPassword" placeholder="Masukkan kata sandi">
+        <button type="button" class="password-toggle" data-target="loginPassword"><i class="fa-solid fa-eye"></i></button>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="btnLogin">Masuk</button>
+    <div class="social-divider">atau masuk dengan</div>
+    <div class="social-btns">
+      <button class="social-btn" id="btnGoogleLogin"><i class="fa-brands fa-google"></i></button>
+      <button class="social-btn" id="btnFbLogin"><i class="fa-brands fa-facebook-f"></i></button>
+    </div>
+    <div class="auth-footer">Belum punya akun? <a id="linkToRegister">Buat akun</a></div>
+  </div>
+</section>
+
+<!-- REGISTER ATAU DAFTAR -->
+<section id="register" class="page">
+  <div class="auth-card">
+    <h2>Buat Akun</h2>
+    <p class="auth-tagline">Mulai perjalanan menenangkan pikiranmu.</p>
+    <div class="auth-error" id="registerError"><i class="fa-solid fa-circle-exclamation"></i><span id="registerErrorText"></span></div>
+    <div class="auth-loading" id="registerLoading"><i class="fa-solid fa-spinner"></i> Memproses...</div>
+    <div class="form-group"><label>Nama Panggilan</label><input type="text" id="regName" placeholder="Contoh: Aven"></div>
+    <div class="form-group"><label>Nomor Telepon</label><input type="tel" id="regPhone" placeholder="08xxxxxxxxxx"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="nama@email.com"></div>
+    
+    <!-- TAMBAHAN: Toggle Password -->
+    <div class="form-group">
+      <label>Kata Sandi</label>
+      <div class="password-wrap">
+        <input type="password" id="regPassword" placeholder="Minimal 6 karakter">
+        <button type="button" class="password-toggle" data-target="regPassword"><i class="fa-solid fa-eye"></i></button>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="btnRegister">Daftar</button>
+    <div class="social-divider">atau daftar dengan</div>
+    <div class="social-btns">
+      <button class="social-btn" id="btnGoogleReg"><i class="fa-brands fa-google"></i></button>
+      <button class="social-btn" id="btnFbReg"><i class="fa-brands fa-facebook-f"></i></button>
+    </div>
+    <div class="auth-footer">Sudah punya akun? <a id="linkToLogin">Masuk</a></div>
+  </div>
+</section>
+
+<!-- DASHBOARD APP -->
+<div id="app">
+  <aside class="sidebar">
+    <div class="logo"><i class="fa-solid fa-cloud"></i><span>Ruang Sementara</span></div>
+    <nav>
+      <button class="nav-item active" data-page="beranda"><i class="fa-solid fa-house"></i>Beranda</button>
+      <button class="nav-item" data-page="jurnal"><i class="fa-solid fa-book-open"></i>Jurnal</button>
+      <button class="nav-item" data-page="suasana"><i class="fa-solid fa-heart-pulse"></i>Suasana Hati</button>
+      <button class="nav-item" data-page="jejak"><i class="fa-solid fa-chart-simple"></i>Jejak Tulisan</button>
+      <button class="nav-item" data-page="profil"><i class="fa-solid fa-user"></i>Tentang Langitmu</button>
+      <div class="nav-spacer"></div>
+      <button class="nav-item" data-page="pengaturan"><i class="fa-solid fa-gear"></i>Pengaturan</button>
+      <button class="nav-item logout" id="navLogout"><i class="fa-solid fa-right-from-bracket"></i>Keluar</button>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div id="view-beranda" class="page-view active">
+      <div class="greeting"><h2 id="greetingText"></h2><p>Selamat datang kembali di ruangmu.</p></div>
+      <div class="card quote-card" style="margin-bottom:20px">
+        <div class="card-title"><i class="fa-solid fa-quote-left"></i>Quotes Harian dari Developer</div>
+        <p class="quote-text" id="dailyQuote"></p>
+        <p class="quote-source" id="dailyQuoteSource"></p>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-list-check"></i>Untuk Hari Esok</div>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px">Tuliskan hal-hal kecil yang ingin kamu lakukan besok.</p>
+        <div class="todo-input-row">
+          <input type="text" id="todoInput" placeholder="Tulis rencana...">
+          <button class="btn-todo-add" id="btnAddTodo"><i class="fa-solid fa-plus"></i> Tambah</button>
+        </div>
+        <div class="todo-list" id="todoList"></div>
+      </div>
+    </div>
+
+    <div id="view-jurnal" class="page-view">
+      <div class="greeting"><h2 id="greetingJurnal"></h2></div>
+      <div class="journal-header">
+        <div class="card-title" style="margin-bottom:0"><i class="fa-solid fa-feather"></i>Senandika Teduh</div>
+        
+        <!-- TAMBAHAN: Tombol Sampah -->
+        <div class="journal-header-actions">
+          <button class="btn-trash" id="btnOpenTrash"><i class="fa-solid fa-trash-can"></i></button>
+          <button class="btn-add" id="btnOpenJournal"><i class="fa-solid fa-plus"></i> Tulis jurnal</button>
+        </div>
+      </div>
+      <div class="journal-list" id="journalList"></div>
+    </div>
+
+    <div id="view-suasana" class="page-view">
+      <div class="greeting"><h2 id="greetingSuasana"></h2></div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-palette"></i>Rona Hati</div>
+        <p class="mood-question">Apa yang kamu rasakan hari ini?</p>
+        <div class="mood-options" id="moodOptions"></div>
+        <div class="story-input"><textarea id="moodStory" placeholder="Cerita hari ini..."></textarea></div>
+        <button class="btn-save" id="btnSaveMood"><i class="fa-solid fa-bookmark"></i> Simpan suasana hati</button>
+        <div class="mood-history"><h4><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Suasana Hati</h4><div class="mood-history-list" id="moodHistoryList"></div></div>
+      </div>
+    </div>
+
+    <div id="view-jejak" class="page-view">
+      <div class="greeting"><h2 id="greetingJejak"></h2></div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-chart-line"></i>Jejak Tulisan</div>
+        <div class="chart-container"><p class="chart-title">Diagram aktivitas jurnaling mingguan:</p><div class="bar-chart" id="barChart"></div></div>
+        <div class="words-section"><p class="section-label">Kata yang paling sering muncul:</p><div class="word-cloud" id="wordCloud"></div></div>
+      </div>
+    </div>
+
+    <div id="view-profil" class="page-view">
+      <div class="greeting"><h2 id="greetingProfil"></h2></div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-cloud-moon"></i>Tentang Langitmu</div>
+        <div class="profile-info">
+          <div class="profile-avatar-wrap" id="avatarWrap"><div class="profile-avatar" id="profileAvatar">A</div><div class="profile-avatar-overlay"><i class="fa-solid fa-camera"></i></div><input type="file" id="avatarInput" accept="image/*" style="display:none"></div>
+          <div class="profile-details"><h3 id="profileName">Aven</h3><p class="email" id="profileEmail"></p><span class="level-badge" id="profileLevelBadge"></span></div>
+        </div>
+        <div class="progress-section"><div class="progress-header"><span class="level-name" id="progressLevelName"></span><span class="xp-info" id="progressXpInfo"></span></div><div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div></div>
+        <div class="stats-row" id="profileStats"></div>
+        <button class="btn-view-levels" id="btnViewLevels"><i class="fa-solid fa-list-ol"></i> Lihat daftar level</button>
+        <div class="achievements-section"><h3><i class="fa-solid fa-trophy"></i> Pencapaian <span class="ach-count" id="achCount"></span></h3><div id="achievementList"></div></div>
+        <div class="bottom-quote">"Setiap langkah kecil adalah pencapaian. Terus maju!"</div>
+      </div>
+    </div>
+
+    <div id="view-pengaturan" class="page-view">
+      <div class="greeting"><h2 id="greetingPengaturan"></h2><p>Atur ruangmu agar terasa lebih nyaman.</p></div>
+      <div class="settings-grid" id="settingsGrid"></div>
+    </div>
+  </main>
+
+  <div class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bottom-nav-item active" data-page="beranda"><i class="fa-solid fa-house"></i><span>Beranda</span></button>
+      <button class="bottom-nav-item" data-page="jurnal"><i class="fa-solid fa-book-open"></i><span>Jurnal</span></button>
+      <button class="bottom-nav-item" data-page="suasana"><i class="fa-solid fa-heart-pulse"></i><span>Suasana</span></button>
+      <button class="bottom-nav-item" data-page="jejak"><i class="fa-solid fa-chart-simple"></i><span>Jejak</span></button>
+      <button class="bottom-nav-item" data-page="profil"><i class="fa-solid fa-user"></i><span>Profil</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TULIS JURNAL -->
+<div class="modal-overlay" id="journalModal">
+  <div class="modal">
+    <h3><i class="fa-solid fa-feather"></i>Tulis Jurnal Baru</h3>
+    <div class="form-group"><label>Judul</label><input type="text" id="journalTitle" placeholder="Beri judul untuk hari ini..."></div>
+    <div class="form-group"><label>Suasana hati saat ini</label><div class="modal-mood-options" id="journalMoodOptions"></div></div>
+    <div class="form-group"><label>Cerita</label><textarea id="journalContent" placeholder="Tulis apa yang kamu rasakan..."></textarea></div>
+    <div class="modal-btns"><button class="btn-cancel" id="btnCancelJournal">Batal</button><button class="btn-submit" id="btnSaveJournal">Simpan</button></div>
+  </div>
+</div>
+
+<!-- MODAL: JURNAL DETAIL (TAMBAH TOMBOL HAPUS) -->
+<div class="modal-overlay" id="journalDetailModal">
+  <div class="modal" style="max-width:600px">
+    <div class="jd-title" id="jdTitle"></div>
+    <div class="jd-meta" id="jdMeta"></div>
+    <div class="jd-content" id="jdContent"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" id="btnCloseDetail" style="flex:1">Tutup</button>
+      <button class="btn-danger" id="btnDeleteJournal" style="flex:0.6"><i class="fa-solid fa-trash-can"></i> Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: KOTAK SAMPAH (BARU) -->
+<div class="modal-overlay" id="trashModal">
+  <div class="modal" style="max-width:600px">
+    <h3><i class="fa-solid fa-trash-can"></i> Kotak Sampah</h3>
+    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px">Jurnal yang dihapus akan tersedia di sini. Kamu bisa memulihkannya kapan saja.</p>
+    <div id="trashList" style="max-height:400px;overflow-y:auto"></div>
+    <div class="modal-btns" style="margin-top:16px"><button class="btn-cancel" id="btnCloseTrash" style="flex:1">Tutup</button></div>
+  </div>
+</div>
+
+<!-- MODAL: LEVEL LIST -->
+<div class="modal-overlay" id="levelListModal">
+  <div class="modal" style="max-width:480px">
+    <h3><i class="fa-solid fa-list-ol"></i>Daftar Level</h3>
+    <div class="level-list" id="levelList"></div>
+    <div class="modal-btns" style="margin-top:16px"><button class="btn-cancel" id="btnCloseLevels" style="flex:1">Tutup</button></div>
+  </div>
+</div>
+
+<!-- MODAL: EDIT PROFIL (TAMBAH TOGGLE PASSWORD) -->
+<div class="modal-overlay" id="editProfileModal">
+  <div class="modal">
+    <h3><i class="fa-solid fa-user-pen"></i>Edit Profil</h3>
+    <div class="form-group"><label>Nama Panggilan</label><input type="text" id="editName" placeholder="Nama baru..."></div>
+    <div class="form-group"><label>Email</label><input type="email" id="editEmail" placeholder="Email baru..."></div>
+    <div class="form-group"><label>Nomor Telepon</label><input type="tel" id="editPhone" placeholder="08xxxxxxxxxx"></div>
+    <div class="form-group">
+      <label>Kata Sandi Baru <span style="font-weight:400;color:var(--text-muted)">(kosongkan jika tidak diubah)</span></label>
+      <div class="password-wrap">
+        <input type="password" id="editPassword" placeholder="Kata sandi baru...">
+        <button type="button" class="password-toggle" data-target="editPassword"><i class="fa-solid fa-eye"></i></button>
+      </div>
+    </div>
+    <div class="modal-btns"><button class="btn-cancel" id="btnCancelEdit">Batal</button><button class="btn-submit" id="btnSaveProfile">Simpan</button></div>
+  </div>
+</div>
+
+<!-- BUG FIX: fresetDataModal diganti jadi resetDataModal -->
+<div class="modal-overlay" id="resetDataModal">
+  <div class="modal" style="max-width:420px">
+    <h3><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)"></i>Reset Data Jurnal</h3>
+    <p class="confirm-text">Apakah kamu yakin ingin menghapus seluruh data jurnal dan mood?</p>
+    <p class="confirm-warn">Tindakan ini tidak dapat dikembalikan. Semua catatan, mood, dan progres akan hilang.</p>
+    <div class="modal-btns"><button class="btn-cancel" id="btnCancelReset">Batal</button><button class="btn-danger" id="btnConfirmReset">Ya, Hapus Semua</button></div>
+  </div>
+</div>
+
+<!-- MODAL: LOGOUT -->
+<div class="modal-overlay" id="logoutModal">
+  <div class="modal" style="max-width:400px">
+    <h3><i class="fa-solid fa-right-from-bracket" style="color:var(--danger)"></i>Keluar dari Ruang</h3>
+    <p class="confirm-text">Kamu yakin ingin keluar? Data jurnalmu tetap tersimpan aman.</p>
+    <div class="modal-btns"><button class="btn-cancel" id="btnCancelLogout">Batal</button><button class="btn-danger" id="btnConfirmLogout">Ya, Keluar</button></div>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<!-- App JS -->
+<script src="app.js"></script>
+</body>
+</html>
